@@ -8,4 +8,4 @@
 - [ ] Definir o que muda entre Básico e Pro (benefícios e limites)
 - [x] Salvar plano de estudos e tarefas marcadas na conta
 - [ ] Publicar o app
-- [ ] Sugestões de melhorias voltadas a concursos (ex.: PRF)
+- [x] Sugestões de melhorias voltadas a concursos (ex.: PRF)
