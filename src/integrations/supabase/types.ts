@@ -55,6 +55,28 @@ export type Database = {
         }
         Relationships: []
       }
+      study_plans: {
+        Row: {
+          done: string[]
+          plan: NonNullable<Json>
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          done?: string[]
+          plan: NonNullable<Json>
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          done?: string[]
+          plan?: NonNullable<Json>
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

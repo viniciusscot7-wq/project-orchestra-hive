@@ -40,3 +40,4 @@ use the editor.
 - Student chat uses AI Elements with UIMessage parts on /professor, backed by one private study_conversations row per user; why: preserve a single conversation across devices.
 - Trial eligibility is derived from the verified signup timestamp; the claim_study_activity RPC atomically enforces daily usage and expiry before every AI operation; why: students cannot extend or bypass the trial.
 - Managed auth gates /professor, while both AI HTTP handlers validate their own bearer token; why: page guards alone do not protect inference or private data.
+- Study plans persist in one study_plans row per user (plan jsonb + done task keys), written from the browser under owner-only RLS; why: progress survives reloads and devices.

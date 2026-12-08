@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { useStudent } from "@/lib/auth-context";
 import { Button } from "@/components/ui/button";
 import { LoaderCircle, Check } from "lucide-react";
 import { generateStudy, planSchema, type StudyPlan } from "@/lib/study";
@@ -35,14 +37,39 @@ function Plano() {
   const [progress, setProgress] = useState(0);
   const [error, setError] = useState("");
   const [done, setDone] = useState<Set<string>>(new Set());
+  const { user } = useStudent();
+  useEffect(() => {
+    if (!user) return;
+    void supabase
+      .from("study_plans")
+      .select("plan,done")
+      .eq("user_id", user.id)
+      .maybeSingle()
+      .then(({ data }) => {
+        const saved = data ? planSchema.safeParse(data.plan) : null;
+        if (data && saved?.success) {
+          setPlan(saved.data);
+          setDone(new Set(data.done));
+        }
+      });
+  }, [user]);
+  async function save(next: StudyPlan, nextDone: Set<string>) {
+    if (!user) return;
+    const { error: saveError } = await supabase.from("study_plans").upsert({
+      user_id: user.id,
+      plan: next,
+      done: [...nextDone],
+      updated_at: new Date().toISOString(),
+    });
+    if (saveError) setError("Não foi possível salvar seu progresso.");
+  }
   const total = plan?.weeks.reduce((n, w) => n + w.tasks.length, 0) ?? 0;
   function toggle(key: string) {
-    setDone((prev) => {
-      const next = new Set(prev);
-      if (next.has(key)) next.delete(key);
-      else next.add(key);
-      return next;
-    });
+    const next = new Set(done);
+    if (next.has(key)) next.delete(key);
+    else next.add(key);
+    setDone(next);
+    if (plan) void save(plan, next);
   }
 
   async function start(e: React.FormEvent) {
@@ -54,11 +81,11 @@ function Plano() {
     setPlan(null);
     setDone(new Set());
     try {
-      setPlan(
-        planSchema.parse(
-          await generateStudy({ kind: "plan", topic, level, count: weeks, extra }, setProgress),
-        ),
+      const fresh = planSchema.parse(
+        await generateStudy({ kind: "plan", topic, level, count: weeks, extra }, setProgress),
       );
+      setPlan(fresh);
+      await save(fresh, new Set());
     } catch (err) {
       setError(err instanceof Error ? err.message : "Erro");
     } finally {

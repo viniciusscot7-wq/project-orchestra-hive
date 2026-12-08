@@ -6,4 +6,6 @@
 - [x] Página de planos (Básico R$ 29,90, Pro R$ 79,90)
 - [ ] Assinatura paga (Mercado Pago) — conector disponível, conexão ainda não vinculada
 - [ ] Definir o que muda entre Básico e Pro (benefícios e limites)
+- [x] Salvar plano de estudos e tarefas marcadas na conta
 - [ ] Publicar o app
+- [ ] Sugestões de melhorias voltadas a concursos (ex.: PRF)
