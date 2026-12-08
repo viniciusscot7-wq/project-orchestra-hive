@@ -31,14 +31,15 @@ const FREE = [
   "Sem cartão e sem cobrança automática",
 ];
 const BASIC = [
-  "Plano pago após o teste",
-  "Benefícios e limites a definir",
-  "Contratação disponível em breve",
+  "Professor IA com modelo padrão",
+  "Quizzes e flashcards",
+  "Conversa salva na sua conta",
 ];
 const PRO = [
-  "Plano pago após o teste",
-  "Benefícios e limites a definir",
-  "Contratação disponível em breve",
+  "Tudo do Básico",
+  "Professor IA com modelo mais avançado",
+  "Plano de estudos personalizado",
+  "Histórico dos materiais gerados",
 ];
 
 function Planos() {
