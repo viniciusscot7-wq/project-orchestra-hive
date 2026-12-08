@@ -9,3 +9,4 @@
 - [x] Salvar plano de estudos e tarefas marcadas na conta
 - [ ] Publicar o app
 - [x] Sugestões de melhorias voltadas a concursos (ex.: PRF)
+- [ ] Seta para voltar/sair na tela de criar conta

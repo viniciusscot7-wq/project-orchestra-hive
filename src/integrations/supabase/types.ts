@@ -55,6 +55,40 @@ export type Database = {
         }
         Relationships: []
       }
+      study_errors: {
+        Row: {
+          exam: string
+          id: string
+          question: NonNullable<Json>
+          seen_at: string
+          solved: boolean
+          subject: string
+          user_id: string
+          wrong_answer: string
+        }
+        ComputedFields: never
+        Insert: {
+          exam?: string
+          id?: string
+          question: NonNullable<Json>
+          seen_at?: string
+          solved?: boolean
+          subject?: string
+          user_id: string
+          wrong_answer?: string
+        }
+        Update: {
+          exam?: string
+          id?: string
+          question?: NonNullable<Json>
+          seen_at?: string
+          solved?: boolean
+          subject?: string
+          user_id?: string
+          wrong_answer?: string
+        }
+        Relationships: []
+      }
       study_plans: {
         Row: {
           done: string[]
@@ -72,6 +106,102 @@ export type Database = {
         Update: {
           done?: string[]
           plan?: NonNullable<Json>
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      study_profiles: {
+        Row: {
+          exam: string
+          subject: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          exam?: string
+          subject?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          exam?: string
+          subject?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      study_records: {
+        Row: {
+          correct: number
+          created_at: string
+          exam: string
+          id: string
+          kind: string
+          seconds: number
+          subject: string
+          topic: string
+          total: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          correct?: number
+          created_at?: string
+          exam?: string
+          id?: string
+          kind: string
+          seconds?: number
+          subject?: string
+          topic?: string
+          total?: number
+          user_id: string
+        }
+        Update: {
+          correct?: number
+          created_at?: string
+          exam?: string
+          id?: string
+          kind?: string
+          seconds?: number
+          subject?: string
+          topic?: string
+          total?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
+      study_reviews: {
+        Row: {
+          box: number
+          card: NonNullable<Json>
+          card_id: string
+          due_at: string
+          exam: string
+          subject: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          box?: number
+          card: NonNullable<Json>
+          card_id: string
+          due_at?: string
+          exam?: string
+          subject?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          box?: number
+          card?: NonNullable<Json>
+          card_id?: string
+          due_at?: string
+          exam?: string
+          subject?: string
           updated_at?: string
           user_id?: string
         }

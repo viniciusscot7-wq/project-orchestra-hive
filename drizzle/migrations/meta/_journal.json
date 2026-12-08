@@ -8,6 +8,13 @@
       "when": 1796739384553,
       "tag": "0000_create_study_plans",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796739585607,
+      "tag": "0001_create_study_exam_mode_tables",
+      "breakpoints": true
     }
   ]
 }

@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { GatewayError, streamResponse } from "@lovable.dev/ai-gateway";
 import { studyRequestSchema, type StudyRequest } from "@/lib/study";
+import { getExam } from "@/lib/exams";
 
 const levelText = {
   fundamental: "ensino fundamental (adolescente)",
@@ -68,15 +69,72 @@ const schemas = {
       },
     },
   },
+  true_false: {
+    type: "object",
+    additionalProperties: false,
+    required: ["questions"],
+    properties: {
+      questions: {
+        type: "array",
+        items: {
+          type: "object",
+          additionalProperties: false,
+          required: ["statement", "answer", "explanation"],
+          properties: {
+            statement: str,
+            answer: { type: "boolean" },
+            explanation: str,
+          },
+        },
+      },
+    },
+  },
+  simulado: {
+    type: "object",
+    additionalProperties: false,
+    required: ["title", "questions"],
+    properties: {
+      title: str,
+      questions: {
+        type: "array",
+        items: {
+          type: "object",
+          additionalProperties: false,
+          required: ["subject", "question", "options", "answer", "explanation"],
+          properties: {
+            subject: str,
+            question: str,
+            options: { type: "array", items: str },
+            answer: { type: "integer" },
+            explanation: str,
+          },
+        },
+      },
+    },
+  },
 };
+
+// When the student picked a concurso, every material must stay inside that edital.
+function examContext(d: StudyRequest) {
+  if (!d.exam) return "";
+  const exam = getExam(d.exam);
+  if (!exam) return "";
+  const subject = d.subject ? ` Matéria em foco: ${d.subject}.` : "";
+  return ` Contexto: concurso ${exam.name} (${exam.org}). Matérias do edital: ${exam.subjects.join(", ")}.${subject} Não fuja dessas matérias.`;
+}
 
 function prompt(d: StudyRequest) {
   const lvl = levelText[d.level];
+  const ctx = examContext(d);
   if (d.kind === "quiz")
-    return `Crie ${d.count} questões de múltipla escolha (4 alternativas, answer = índice 0-3 da correta) sobre "${d.topic}" para nível ${lvl}. Explique brevemente a resposta.`;
+    return `Crie ${d.count} questões de múltipla escolha (4 alternativas, answer = índice 0-3 da correta) sobre "${d.topic}" para nível ${lvl}. Explique brevemente a resposta.${ctx}`;
+  if (d.kind === "true_false")
+    return `Crie ${d.count} itens no estilo banca Cebraspe/CESPE sobre "${d.topic}" para nível ${lvl}: uma afirmação única e objetiva, que pode estar certa ou errada (answer = true quando o item é correto). Escreva itens que exigem interpretação, não decoreira pura, e misture itens certos e errados. Explique por que cada item está certo ou errado.${ctx}`;
+  if (d.kind === "simulado")
+    return `Monte um simulado com ${d.count} questões de múltipla escolha (4 alternativas, answer = índice 0-3 da correta) no estilo de prova objetiva, sobre "${d.topic}" para nível ${lvl}. Distribua as questões entre as matérias do edital, informe a matéria em cada questão (campo subject) e explique a resposta.${ctx}`;
   if (d.kind === "flashcards")
-    return `Crie ${d.count} flashcards sobre "${d.topic}" para nível ${lvl}. Frente: pergunta ou termo curto. Verso: resposta objetiva.`;
-  return `Monte um plano de estudos de ${d.count} semanas para o objetivo "${d.topic}", nível ${lvl}. Disponibilidade/observações: ${d.extra || "não informado"}. Cada semana com foco e 3 a 6 tarefas práticas.`;
+    return `Crie ${d.count} flashcards sobre "${d.topic}" para nível ${lvl}. Frente: pergunta ou termo curto. Verso: resposta objetiva.${ctx}`;
+  return `Monte um plano de estudos de ${d.count} semanas para o objetivo "${d.topic}", nível ${lvl}. Disponibilidade/observações: ${d.extra || "não informado"}. Cada semana com foco e 3 a 6 tarefas práticas.${ctx}`;
 }
 
 export const Route = createFileRoute("/api/study")({

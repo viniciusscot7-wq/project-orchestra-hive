@@ -17,6 +17,8 @@ import { Route as PlanoRouteImport } from './routes/plano'
 import { Route as PlanosRouteImport } from './routes/planos'
 import { Route as QuizRouteImport } from './routes/quiz'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as RevisaoRouteImport } from './routes/revisao'
+import { Route as SimuladoRouteImport } from './routes/simulado'
 import { Route as AuthenticatedProfessorRouteImport } from './routes/_authenticated/professor'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as ApiStudyRouteImport } from './routes/api/study'
@@ -60,6 +62,16 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
   path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RevisaoRoute = RevisaoRouteImport.update({
+  id: '/revisao',
+  path: '/revisao',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SimuladoRoute = SimuladoRouteImport.update({
+  id: '/simulado',
+  path: '/simulado',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedProfessorRoute = AuthenticatedProfessorRouteImport.update({
   id: '/professor',
   path: '/professor',
@@ -84,6 +96,8 @@ export interface FileRoutesByFullPath {
   '/planos': typeof PlanosRoute
   '/quiz': typeof QuizRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/revisao': typeof RevisaoRoute
+  '/simulado': typeof SimuladoRoute
   '/professor': typeof AuthenticatedProfessorRoute
   '/api/chat': typeof ApiChatRoute
   '/api/study': typeof ApiStudyRoute
@@ -96,6 +110,8 @@ export interface FileRoutesByTo {
   '/planos': typeof PlanosRoute
   '/quiz': typeof QuizRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/revisao': typeof RevisaoRoute
+  '/simulado': typeof SimuladoRoute
   '/professor': typeof AuthenticatedProfessorRoute
   '/api/chat': typeof ApiChatRoute
   '/api/study': typeof ApiStudyRoute
@@ -110,6 +126,8 @@ export interface FileRoutesById {
   '/planos': typeof PlanosRoute
   '/quiz': typeof QuizRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/revisao': typeof RevisaoRoute
+  '/simulado': typeof SimuladoRoute
   '/_authenticated/professor': typeof AuthenticatedProfessorRoute
   '/api/chat': typeof ApiChatRoute
   '/api/study': typeof ApiStudyRoute
@@ -124,6 +142,8 @@ export interface FileRouteTypes {
     | '/planos'
     | '/quiz'
     | '/reset-password'
+    | '/revisao'
+    | '/simulado'
     | '/professor'
     | '/api/chat'
     | '/api/study'
@@ -136,6 +156,8 @@ export interface FileRouteTypes {
     | '/planos'
     | '/quiz'
     | '/reset-password'
+    | '/revisao'
+    | '/simulado'
     | '/professor'
     | '/api/chat'
     | '/api/study'
@@ -149,6 +171,8 @@ export interface FileRouteTypes {
     | '/planos'
     | '/quiz'
     | '/reset-password'
+    | '/revisao'
+    | '/simulado'
     | '/_authenticated/professor'
     | '/api/chat'
     | '/api/study'
@@ -163,6 +187,8 @@ export interface RootRouteChildren {
   PlanosRoute: typeof PlanosRoute
   QuizRoute: typeof QuizRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  RevisaoRoute: typeof RevisaoRoute
+  SimuladoRoute: typeof SimuladoRoute
   ApiChatRoute: typeof ApiChatRoute
   ApiStudyRoute: typeof ApiStudyRoute
 }
@@ -225,6 +251,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/revisao': {
+      id: '/revisao'
+      path: '/revisao'
+      fullPath: '/revisao'
+      preLoaderRoute: typeof RevisaoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/simulado': {
+      id: '/simulado'
+      path: '/simulado'
+      fullPath: '/simulado'
+      preLoaderRoute: typeof SimuladoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/professor': {
       id: '/_authenticated/professor'
       path: '/professor'
@@ -269,6 +309,8 @@ const rootRouteChildren: RootRouteChildren = {
   PlanosRoute: PlanosRoute,
   QuizRoute: QuizRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  RevisaoRoute: RevisaoRoute,
+  SimuladoRoute: SimuladoRoute,
   ApiChatRoute: ApiChatRoute,
   ApiStudyRoute: ApiStudyRoute,
 }
