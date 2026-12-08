@@ -23,6 +23,7 @@ import {
 } from "@/components/ai-elements/prompt-input";
 import { Shimmer } from "@/components/ai-elements/shimmer";
 import { Button } from "@/components/ui/button";
+import { Copy, Check } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/professor")({
   validateSearch: (s: Record<string, unknown>) => ({
@@ -67,6 +68,7 @@ function Professor() {
   const [model, setModel] = useState<ModelId>(DEFAULT_MODEL);
   const [status, setStatus] = useState<ChatStatus>("ready");
   const [error, setError] = useState("");
+  const [copied, setCopied] = useState("");
   const controller = useRef<AbortController | null>(null);
   const textarea = useRef<HTMLTextAreaElement>(null);
   const queryClient = useQueryClient();
@@ -81,6 +83,17 @@ function Professor() {
     setInput(topic);
     textarea.current?.focus();
   }, [topic]);
+  async function copy(message: StudyMessage) {
+    try {
+      await navigator.clipboard.writeText(textOf(message));
+      setCopied(message.id);
+      setTimeout(() => setCopied(""), 1500);
+    } catch {
+      setError("Não foi possível copiar.");
+    }
+  }
+  const last = messages.at(-1);
+  const showFollowUps = !busy && last?.role === "assistant" && Boolean(textOf(last));
   async function send(text: string) {
     const content = text.trim();
     if (!content || busy) return;
@@ -264,8 +277,39 @@ function Professor() {
                     <Shimmer>Pensando na sua dúvida…</Shimmer>
                   )}
                 </MessageContent>
+                {message.role === "assistant" && textOf(message) && !(busy && message.id === last?.id) && (
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="h-7 w-fit px-2 text-xs text-muted-foreground"
+                    onClick={() => void copy(message)}
+                  >
+                    {copied === message.id ? <Check /> : <Copy />}
+                    {copied === message.id ? "Copiado" : "Copiar"}
+                  </Button>
+                )}
               </Message>
             ))}
+            {showFollowUps && (
+              <div className="flex flex-wrap gap-2">
+                {[
+                  "Explique de outro jeito",
+                  "Me dê um exemplo",
+                  "Faça 3 perguntas para eu treinar",
+                  "Resuma em tópicos",
+                ].map((q) => (
+                  <Button
+                    key={q}
+                    variant="outline"
+                    size="sm"
+                    className="rounded-full"
+                    onClick={() => void send(q)}
+                  >
+                    {q}
+                  </Button>
+                ))}
+              </div>
+            )}
           </ConversationContent>
           <ConversationScrollButton />
         </Conversation>
