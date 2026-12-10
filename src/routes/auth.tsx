@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
 import { useStudent } from "@/lib/auth-context";
 import { Brand } from "@/components/StudyNav";
+import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -90,7 +91,14 @@ function Auth() {
     }
   }
   return (
-    <main className="flex min-h-dvh flex-col items-center justify-center bg-background px-6 py-12">
+    <main className="relative flex min-h-dvh flex-col items-center justify-center bg-background px-6 py-12">
+      <Link
+        to="/"
+        aria-label="Voltar para o início"
+        className="absolute left-4 top-4 flex items-center gap-2 rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-secondary hover:text-foreground"
+      >
+        <ArrowLeft className="size-5" /> Voltar
+      </Link>
       <Link to="/" className="mb-8">
         <Brand />
       </Link>

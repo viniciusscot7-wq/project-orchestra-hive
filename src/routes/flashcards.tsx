@@ -4,6 +4,8 @@ import { Button } from "@/components/ui/button";
 import { LoaderCircle } from "lucide-react";
 import { generateStudy, cardsSchema, type StudyCard } from "@/lib/study";
 import { ToolShell, LEVELS, inputCls, type Level } from "@/components/StudyNav";
+import { ExamModePicker, useExamMode } from "@/components/ExamMode";
+import { recordActivity, saveReview } from "@/lib/study-store";
 
 export const Route = createFileRoute("/flashcards")({
   head: () => ({
@@ -26,6 +28,7 @@ export const Route = createFileRoute("/flashcards")({
 });
 
 function Flashcards() {
+  const { exam, subject } = useExamMode();
   const [topic, setTopic] = useState("");
   const [level, setLevel] = useState<Level>("medio");
   const [cards, setCards] = useState<StudyCard[]>([]);
@@ -50,7 +53,7 @@ function Flashcards() {
       setCards(
         cardsSchema.parse(
           await generateStudy(
-            { kind: "flashcards", topic, level, count: 10, extra: "" },
+            { kind: "flashcards", topic, level, count: 10, extra: "", exam, subject },
             setProgress,
           ),
         ).cards,
@@ -64,6 +67,17 @@ function Flashcards() {
 
   function next(gotIt: boolean) {
     if (gotIt) setKnown((k) => k + 1);
+    const current = cards[idx];
+    if (current) void saveReview(current, exam, subject, gotIt);
+    if (idx === cards.length - 1)
+      void recordActivity({
+        kind: "flashcards",
+        exam,
+        subject,
+        topic,
+        correct: known + (gotIt ? 1 : 0),
+        total: cards.length,
+      });
     setFlipped(false);
     setIdx((i) => i + 1);
   }
@@ -72,7 +86,11 @@ function Flashcards() {
 
   return (
     <ToolShell title="Flashcards" subtitle="As pequenas revisões que fazem a diferença.">
-      <form onSubmit={start} className="grid gap-3 sm:grid-cols-2">
+      <ExamModePicker />
+      <p className="mt-3 text-xs text-muted-foreground">
+        Os cartões que você marcar voltam na Revisão do dia, em intervalos cada vez maiores.
+      </p>
+      <form onSubmit={start} className="mt-4 grid gap-3 sm:grid-cols-2">
         <input
           aria-label="Assunto dos flashcards"
           required

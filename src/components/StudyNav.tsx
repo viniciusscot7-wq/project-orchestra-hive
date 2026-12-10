@@ -1,13 +1,27 @@
 import { StudentAccount, TrialNotice } from "./StudentAccount";
 import { Link } from "@tanstack/react-router";
-import { MessageCircle, ListChecks, Layers, CalendarDays } from "lucide-react";
+import {
+  MessageCircle,
+  ListChecks,
+  Layers,
+  CalendarDays,
+  Timer,
+  NotebookPen,
+  Repeat,
+  BarChart3,
+  Home,
+} from "lucide-react";
 
 const LINKS = [
-  { to: "/", label: "Início", icon: MessageCircle },
+  { to: "/", label: "Início", icon: Home },
   { to: "/professor", label: "Professor IA", icon: MessageCircle },
   { to: "/quiz", label: "Quizzes", icon: ListChecks },
+  { to: "/simulado", label: "Simulado", icon: Timer },
   { to: "/flashcards", label: "Flashcards", icon: Layers },
+  { to: "/revisao", label: "Revisão do dia", icon: Repeat },
+  { to: "/erros", label: "Caderno de erros", icon: NotebookPen },
   { to: "/plano", label: "Plano de estudos", icon: CalendarDays },
+  { to: "/desempenho", label: "Desempenho", icon: BarChart3 },
 ] as const;
 
 export function Brand() {
@@ -72,12 +86,18 @@ export function ToolShell({
   );
 }
 
-export type Level = "fundamental" | "medio" | "adulto";
-export const LEVELS: { id: Level; label: string }[] = [
-  { id: "fundamental", label: "Ensino fundamental" },
-  { id: "medio", label: "Ensino médio / ENEM" },
-  { id: "adulto", label: "Adulto / concursos" },
-];
+export { LEVELS, inputCls, type Level } from "@/lib/study-ui";
 
-export const inputCls =
-  "min-w-0 w-full rounded-md border border-border bg-card px-3 py-2 text-sm outline-hidden focus:ring-2 focus:ring-ring/50";
+export function SignInCard({ message }: { message: string }) {
+  return (
+    <div className="rounded-lg border border-border bg-card/70 p-6 text-center">
+      <p className="text-sm text-muted-foreground">{message}</p>
+      <Link
+        to="/auth"
+        className="mt-4 inline-block rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
+      >
+        Entrar / criar conta
+      </Link>
+    </div>
+  );
+}

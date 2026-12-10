@@ -12,6 +12,8 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as DesempenhoRouteImport } from './routes/desempenho'
+import { Route as ErrosRouteImport } from './routes/erros'
 import { Route as FlashcardsRouteImport } from './routes/flashcards'
 import { Route as PlanoRouteImport } from './routes/plano'
 import { Route as PlanosRouteImport } from './routes/planos'
@@ -35,6 +37,16 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DesempenhoRoute = DesempenhoRouteImport.update({
+  id: '/desempenho',
+  path: '/desempenho',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ErrosRoute = ErrosRouteImport.update({
+  id: '/erros',
+  path: '/erros',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FlashcardsRoute = FlashcardsRouteImport.update({
@@ -91,6 +103,8 @@ const ApiStudyRoute = ApiStudyRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/desempenho': typeof DesempenhoRoute
+  '/erros': typeof ErrosRoute
   '/flashcards': typeof FlashcardsRoute
   '/plano': typeof PlanoRoute
   '/planos': typeof PlanosRoute
@@ -105,6 +119,8 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/desempenho': typeof DesempenhoRoute
+  '/erros': typeof ErrosRoute
   '/flashcards': typeof FlashcardsRoute
   '/plano': typeof PlanoRoute
   '/planos': typeof PlanosRoute
@@ -121,6 +137,8 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/desempenho': typeof DesempenhoRoute
+  '/erros': typeof ErrosRoute
   '/flashcards': typeof FlashcardsRoute
   '/plano': typeof PlanoRoute
   '/planos': typeof PlanosRoute
@@ -137,6 +155,8 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
+    | '/desempenho'
+    | '/erros'
     | '/flashcards'
     | '/plano'
     | '/planos'
@@ -151,6 +171,8 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/auth'
+    | '/desempenho'
+    | '/erros'
     | '/flashcards'
     | '/plano'
     | '/planos'
@@ -166,6 +188,8 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/desempenho'
+    | '/erros'
     | '/flashcards'
     | '/plano'
     | '/planos'
@@ -182,6 +206,8 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  DesempenhoRoute: typeof DesempenhoRoute
+  ErrosRoute: typeof ErrosRoute
   FlashcardsRoute: typeof FlashcardsRoute
   PlanoRoute: typeof PlanoRoute
   PlanosRoute: typeof PlanosRoute
@@ -214,6 +240,20 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/desempenho': {
+      id: '/desempenho'
+      path: '/desempenho'
+      fullPath: '/desempenho'
+      preLoaderRoute: typeof DesempenhoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/erros': {
+      id: '/erros'
+      path: '/erros'
+      fullPath: '/erros'
+      preLoaderRoute: typeof ErrosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/flashcards': {
@@ -304,6 +344,8 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  DesempenhoRoute: DesempenhoRoute,
+  ErrosRoute: ErrosRoute,
   FlashcardsRoute: FlashcardsRoute,
   PlanoRoute: PlanoRoute,
   PlanosRoute: PlanosRoute,
